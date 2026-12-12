@@ -1,7 +1,11 @@
 @import "tailwindcss";
+@import "@fontsource/metropolis/400.css";
+@import "@fontsource/metropolis/500.css";
+@import "@fontsource/metropolis/700.css";
+@import "@fontsource/metropolis/800.css";
 
 @theme {
-  --container-page: 76rem;
+  --container-page: 72rem;
 
   --color-eneba-bg: #1f0a4d;
   --color-eneba-surface: #2d116b;
@@ -70,8 +74,12 @@
   padding: 0;
   background-color: var(--color-eneba-bg);
   color: #ffffff;
+}
+html {
+  /* Leave at 16px (default) if using standard Tailwind spacing/text classes */
+  font-size: 16px;
   font-family:
-    "Inter",
+    "Metropolis",
     system-ui,
     -apple-system,
     sans-serif;
@@ -80,7 +88,7 @@ body {
   background-color: var(--color-eneba-bg);
   color: #ffffff;
   font-family:
-    "Inter",
+    "Metropolis",
     system-ui,
     -apple-system,
     sans-serif;

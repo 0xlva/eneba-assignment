@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
-  ShoppingCart,
-  Heart,
   LogOut,
   Package,
   User,
@@ -16,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { CartIcon, HeartIcon } from "../../components/icons";
 
 interface NavFilterItem {
   label: string;
@@ -91,13 +90,10 @@ export default function Navbar() {
             <div className="flex items-center gap-5 flex-1">
               <Link
                 to="/"
-                className="text-2xl font-black tracking-tight flex items-center gap-1.5 shrink-0"
+                className="text-[36px] font-black tracking-tight flex items-center gap-1.5 shrink-0"
               >
-                <span className="bg-eneba-accent text-eneba-bg px-2 py-0.5 rounded font-black">
-                  E
-                </span>
                 <span>
-                  ENEBA<span className="text-eneba-accent">.</span>
+                  eneba<span className="text-eneba-accent">.</span>
                 </span>
               </Link>
 
@@ -111,7 +107,7 @@ export default function Navbar() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Ieškoti žaidimų, papildymų ir daugiau"
-                  className="w-full h-11 bg-transparent border border-white/85 focus:border-eneba-accent rounded-none pl-11 pr-4 text-[15px] font-medium text-white placeholder-white/75 outline-none transition"
+                  className="w-full h-12.5 bg-transparent border border-white/85 focus:border-eneba-accent rounded-none pl-11 pr-4 text-[20px] font-[600] text-white placeholder-white/55 outline-none transition"
                 />
               </form>
 
@@ -125,7 +121,7 @@ export default function Navbar() {
                   <span className="h-1/3 w-full bg-[#C1272D]" />
                 </span>
                 <span>Lietuvių</span>
-                <span className="text-white/40">|</span>
+                <span className="text-white">|</span>
                 <span>EUR</span>
               </div>
             </div>
@@ -135,17 +131,17 @@ export default function Navbar() {
               <Link
                 to="/store"
                 title="Pageidavimų sąrašas"
-                className="p-2 hover:bg-white/10 rounded-full transition text-white"
+                className="p-2 rounded-full transition-colors text-white hover:text-eneba-accent"
               >
-                <Heart className="w-5 h-5" />
+                <HeartIcon className="w-5 h-5" />
               </Link>
 
               <Link
                 to="/cart"
                 title="Krepšelis"
-                className="relative p-2 hover:bg-white/10 rounded-full transition text-white"
+                className="p-2 rounded-full transition-colors text-white hover:text-eneba-accent"
               >
-                <ShoppingCart className="w-5 h-5" />
+                <CartIcon className="w-5 h-5" />
                 {totalCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-eneba-accent text-eneba-bg text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">
                     {totalCount}
@@ -181,37 +177,50 @@ export default function Navbar() {
                   </button>
                 </div>
               ) : (
-                <Link
-                  to="/auth"
-                  title="Prisijungti"
-                  className="w-9 h-9 rounded-full bg-[#5D737E] border-2 border-white/75 hover:border-eneba-accent flex items-center justify-center text-white transition"
-                >
-                  <User className="w-4 h-4" />
-                </Link>
+                <div className="flex items-center gap-2 text-[14px] font-bold font-[metropolis] whitespace-nowrap shrink-0">
+                  <div className="flex items-center gap-1.5 hover:text-eneba-accent-hover">
+                    <User className="w-5 h-5 stroke-[2] shrink-0" />
+                    <Link
+                      to="/auth"
+                      className="text-white hover:text-eneba-accent-hover"
+                    >
+                      Prisijungti
+                    </Link>
+                  </div>
+                  <span className="text-white font-normal select-none text-[20px]">
+                    |
+                  </span>
+                  <Link
+                    to="/auth?mode=register"
+                    className="text-white hover:text-eneba-accent transition"
+                  >
+                    Registruotis
+                  </Link>
+                </div>
               )}
             </div>
           </div>
         </div>
 
         {/* Bottom Store Filters Strip */}
-        <nav className="w-full bg-[#341281]">
-          <div className="max-w-page mx-auto px-4 h-11 flex items-center gap-6 overflow-x-auto no-scrollbar text-[18px] font-semibold text-white/95 whitespace-nowrap">
+        <nav className="w-full bg-[#341281] ">
+          <div className="max-w-page mx-auto px-2 h-11 flex items-center overflow-x-auto no-scrollbar text-[16px] font-[Metropolis] text-white/95 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="flex items-center gap-2 hover:text-eneba-accent transition cursor-pointer py-1"
+              className="inline-flex items-center gap-[11px] p-[10px] font-[Metropolis] text-[16px] h-[50px] font-medium text-[#e4dff5] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent cursor-pointer select-none"
             >
               <svg
-                viewBox="0 0 30 30"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="3"
+                strokeWidth="1.5"
                 strokeLinecap="round"
-                className="w-4 h-4"
+                className="size-6 shrink-0 opacity-70"
+                aria-hidden="true"
               >
-                <line x1="3" y1="4" x2="28" y2="4" />
-                <line x1="3" y1="14" x2="28" y2="14" />
-                <line x1="3" y1="24" x2="28" y2="24" />
+                <path d="M2.25 6h19.5M2.25 12h19.5M2.25 18h19.5" />
               </svg>
               <span>Kategorijos</span>
             </button>
@@ -220,11 +229,11 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="flex items-center gap-1.5 hover:text-eneba-accent transition py-1"
+                className="p-[10px] inline-flex items-center gap-1.5 h-[50px] text-[16px] font-[400] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent"
               >
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-amber-400 text-white text-[10px] font-black px-1.5 py-0.2 rounded-xs leading-tight">
+                  <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-amber-400 text-white text-[10px] font-black px-1.5 py-0.5 rounded-xs leading-none">
                     {item.badge}
                   </span>
                 )}

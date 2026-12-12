@@ -39,7 +39,8 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: "prod-2",
     slug: "cyberpunk-2077-phantom-liberty-pc",
-    title: "Cyberpunk 2077: Phantom Liberty",
+    title:
+      "Cyberpunk 2077: Phantom Liberty sda fasd as das daf sdfa sda sdf ds gfsd",
     platform: "Epic Games",
     region: "EUROPE",
     type: "DLC",
@@ -94,6 +95,72 @@ const MOCK_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: "prod-4",
+    slug: "helldivers-2-steam-key",
+    title: "HELLDIVERS 2",
+    platform: "Steam",
+    region: "GLOBAL",
+    type: "Game Key",
+    coverImage:
+      "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=600&q=80",
+    description:
+      "The Galaxy’s Last Line of Offence. Enlist in the Helldivers and join the fight for freedom.",
+    releaseDate: "2024-02-08",
+    publisher: "PlayStation PC LLC",
+    offers: [
+      {
+        id: "off-4",
+        sellerName: "SuperEarthStore",
+        sellerRating: 99.9,
+        salesCount: 22100,
+        price: 29.85,
+        originalPrice: 39.99,
+        isFeatured: true,
+      },
+      {
+        id: "off-5",
+        sellerName: "GamerDrop",
+        sellerRating: 97.9,
+        salesCount: 1950,
+        price: 31.0,
+        originalPrice: 39.99,
+      },
+    ],
+  },
+  {
+    id: "prod-5",
+    slug: "helldivers-2-steam-key",
+    title: "HELLDIVERS 2",
+    platform: "Steam",
+    region: "GLOBAL",
+    type: "Game Key",
+    coverImage:
+      "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=600&q=80",
+    description:
+      "The Galaxy’s Last Line of Offence. Enlist in the Helldivers and join the fight for freedom.",
+    releaseDate: "2024-02-08",
+    publisher: "PlayStation PC LLC",
+    offers: [
+      {
+        id: "off-4",
+        sellerName: "SuperEarthStore",
+        sellerRating: 99.9,
+        salesCount: 22100,
+        price: 29.85,
+        originalPrice: 39.99,
+        isFeatured: true,
+      },
+      {
+        id: "off-5",
+        sellerName: "GamerDrop",
+        sellerRating: 97.9,
+        salesCount: 1950,
+        price: 31.0,
+        originalPrice: 39.99,
+      },
+    ],
+  },
 ];
 
 const MOCK_HOMEPAGE_BLOCKS: HomepageBlock[] = [
@@ -110,6 +177,14 @@ const MOCK_HOMEPAGE_BLOCKS: HomepageBlock[] = [
     id: "blk-bestsellers",
     type: "product_carousel",
     title: "Best Sellers",
+    subtitle: "Most popular keys right now",
+    productIds: ["prod-1", "prod-3", "prod-2", "prod-2", "prod-2"],
+  },
+
+  {
+    id: "blk-bestsellers2",
+    type: "product_carousel",
+    title: "aaa",
     subtitle: "Most popular keys right now",
     productIds: ["prod-1", "prod-3", "prod-2"],
   },
