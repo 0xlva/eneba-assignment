@@ -40,7 +40,7 @@ const MOCK_PRODUCTS: Product[] = [
     id: "prod-2",
     slug: "cyberpunk-2077-phantom-liberty-pc",
     title:
-      "Cyberpunk 2077: Phantom Liberty sda fasd as das daf sdfa sda sdf ds gfsd",
+      "Cyberpunk 2077: Phantom Liberty sda fasd as das daf sdfa sda sdf ds gfsd ",
     platform: "Epic Games",
     region: "EUROPE",
     type: "DLC",
@@ -170,7 +170,7 @@ const MOCK_HOMEPAGE_BLOCKS: HomepageBlock[] = [
     title: "Weekend Flash Deals — Up to 80% Off",
     subtitle: "Instant digital delivery. Trusted global sellers.",
     bannerImage:
-      "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1400&q=80",
+      "https://xboxwire.thesourcemediaassets.com/sites/2/2025/12/TGA_KEY_ART_Logo_NODate-JPG-4570162e8af0336f58ae-scaled.jpg",
     ctaLink: "/store",
   },
   {

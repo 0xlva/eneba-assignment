@@ -48,7 +48,7 @@ export default function HomePage() {
               gradient: "from-[#2A0866] via-[#4C119E] to-[#1D0749]",
               accentText: "text-eneba-accent",
               image:
-                "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80",
+                "https://imgproxy.eneba.games/t_DmEOWGsH0oDByt-nu1DThm-1AT0xvGfdPRt2nDlEg/c:200:400:nowe:1800:0/czM6Ly9zbGlkZXIu/ZW5lYmEuZ2FtZXMv/eFRfVTZvS256Tm9Y/bllmWVNOeTlicFBX/aEQteUFGc2VxU25h/c0xNbnFCTS5qcGc",
             },
             {
               id: "promo-2",
@@ -105,7 +105,7 @@ export default function HomePage() {
                         <img
                           src={panel.image}
                           alt={panel.title}
-                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="absolute inset-0 w-full h-full object-cover group-hover:brightness-75"
                         />
                       </Link>
                     ))}

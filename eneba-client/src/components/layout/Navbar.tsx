@@ -181,7 +181,7 @@ export default function Navbar() {
                   <div className="flex items-center gap-1.5 hover:text-eneba-accent-hover">
                     <User className="w-5 h-5 stroke-[2] shrink-0" />
                     <Link
-                      to="/auth"
+                      to="/login"
                       className="text-white hover:text-eneba-accent-hover"
                     >
                       Prisijungti
@@ -191,7 +191,7 @@ export default function Navbar() {
                     |
                   </span>
                   <Link
-                    to="/auth?mode=register"
+                    to="/register"
                     className="text-white hover:text-eneba-accent transition"
                   >
                     Registruotis

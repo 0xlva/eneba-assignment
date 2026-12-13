@@ -4,19 +4,23 @@ import {
   Routes,
   Route,
   Navigate,
+  Outlet,
   useLocation,
 } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import CheckoutLayout from "./components/layout/CheckoutLayout";
+import AuthLayout from "./components/auth/AuthLayout";
 import HomePage from "./pages/HomePage";
 import StorePage from "./pages/StorePage";
 import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrdersPage from "./pages/OrdersPage";
-import AuthPage from "./pages/AuthPage";
-import Footer from "./components/layout/Footer";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 
 const RequireAuth: React.FC<{ children: React.ReactElement }> = ({
   children,
@@ -24,10 +28,38 @@ const RequireAuth: React.FC<{ children: React.ReactElement }> = ({
   const { isAuthenticated } = useAuth();
   const location = useLocation();
   if (!isAuthenticated) {
-    return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
   return children;
 };
+
+// Keeps old /auth links working
+function AuthRedirect() {
+  const { state } = useLocation();
+  return <Navigate to="/login" state={state} replace />;
+}
+
+// Pages with navbar and footer
+function MainLayout() {
+  return (
+    <>
+      <Navbar />
+      <main className="flex-1 w-full">
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+// Centered width for every page except the home page
+function PageContainer() {
+  return (
+    <div className="max-w-page mx-auto px-4 py-6">
+      <Outlet />
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -35,67 +67,43 @@ export default function App() {
       <CartProvider>
         <BrowserRouter>
           <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-eneba-primary text-white">
-            <Navbar />
+            <Routes>
+              <Route element={<AuthLayout />}>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+              </Route>
+              <Route path="/auth" element={<AuthRedirect />} />
 
-            {/* Full-width */}
-            <main className="flex-1 w-full">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route
-                  path="/store"
-                  element={
-                    <div className="max-w-page mx-auto px-4 py-6">
-                      <StorePage />
-                    </div>
-                  }
-                />
-                <Route
-                  path="/product/:slug"
-                  element={
-                    <div className="max-w-page mx-auto px-4 py-6">
-                      <ProductPage />
-                    </div>
-                  }
-                />
-                <Route
-                  path="/cart"
-                  element={
-                    <div className="max-w-page mx-auto px-4 py-6">
-                      <CartPage />
-                    </div>
-                  }
-                />
-                <Route
-                  path="/auth"
-                  element={
-                    <div className="max-w-page mx-auto px-4 py-6">
-                      <AuthPage />
-                    </div>
-                  }
-                />
+              {/* Cart and payment use their own step header */}
+              <Route element={<CheckoutLayout />}>
+                <Route path="/cart" element={<CartPage />} />
                 <Route
                   path="/checkout"
                   element={
                     <RequireAuth>
-                      <div className="max-w-page mx-auto px-4 py-6">
-                        <CheckoutPage />
-                      </div>
+                      <CheckoutPage />
                     </RequireAuth>
                   }
                 />
-                <Route
-                  path="/orders"
-                  element={
-                    <RequireAuth>
-                      <div className="max-w-page mx-auto px-4 py-6">
+              </Route>
+
+              <Route element={<MainLayout />}>
+                <Route path="/" element={<HomePage />} />
+
+                <Route element={<PageContainer />}>
+                  <Route path="/store" element={<StorePage />} />
+                  <Route path="/product/:slug" element={<ProductPage />} />
+                  <Route
+                    path="/orders"
+                    element={
+                      <RequireAuth>
                         <OrdersPage />
-                      </div>
-                    </RequireAuth>
-                  }
-                />
-              </Routes>
-            </main>
-            <Footer />
+                      </RequireAuth>
+                    }
+                  />
+                </Route>
+              </Route>
+            </Routes>
           </div>
         </BrowserRouter>
       </CartProvider>
