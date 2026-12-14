@@ -99,21 +99,6 @@ Products, homepage blocks and promos are defined in `backend/seed.json`. Product
 
 The seed only fills empty tables, so editing `seed.json` does not change an existing database. To reload everything, stop the API, delete `store.db` and start it again. **This also deletes accounts and orders.**
 
-To fetch game covers from SteamGridDB, run this from `backend`, then reload the database:
-
-```bash
-python scripts/fetch_covers.py
-```
-
-## Tests
-
-```bash
-cd backend
-go test ./...
-```
-
-The tests cover product search.
-
 ## Limitations
 
 - Payment is simulated and orders are free
