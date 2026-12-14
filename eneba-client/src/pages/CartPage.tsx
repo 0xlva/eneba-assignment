@@ -9,6 +9,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useFavourites } from "../hooks/useFavourites";
 
 // Set this to your real fee
 const SERVICE_FEE = 0;
@@ -23,6 +24,19 @@ const readSavedEmail = () => {
   } catch {
     return "";
   }
+};
+
+// Lithuanian plural forms: 1 prekė, 2 prekės, 10 prekių
+const itemWord = (n: number) =>
+  (({ one: "prekė", few: "prekės" }) as Record<string, string>)[
+    new Intl.PluralRules("lt").select(n)
+  ] ?? "prekių";
+
+const REGIONS: Record<string, string> = {
+  GLOBAL: "Visas pasaulis",
+  EUROPE: "Europa",
+  "NORTH AMERICA": "Šiaurės Amerika",
+  "UNITED KINGDOM": "Jungtinė Karalystė",
 };
 
 export default function CartPage() {
@@ -40,20 +54,20 @@ export default function CartPage() {
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [codeMessage, setCodeMessage] = useState("");
-  const [liked, setLiked] = useState<string[]>([]);
+  const { isFavourite, toggle } = useFavourites();
 
   if (items.length === 0) {
     return (
       <div className="bg-[#361183] p-12 text-center space-y-4">
-        <h1 className="text-2xl font-black">Your cart is empty</h1>
-        <p className="text-white/60 text-sm">
-          Browse the store to find deals on digital keys.
+        <h1 className="text-2xl font-black">Krepšelis tuščias</h1>
+        <p className="text-white/60 text-sm pb-[15px]">
+          Parduotuvėje rasite skaitmeninių raktų pasiūlymų.
         </p>
         <Link
           to="/store"
           className="inline-block bg-yellow-400 text-black font-bold px-6 py-2.5"
         >
-          Go to Store
+          Eiti į parduotuvę
         </Link>
       </div>
     );
@@ -84,9 +98,9 @@ export default function CartPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_355px] gap-5 items-start">
       <section className="bg-[#361183] p-5 space-y-2.5">
-        <h1 className="text-lg font-black mb-4">My cart</h1>
+        <h1 className="text-lg font-black mb-4">Mano krepšelis</h1>
         {items.map(({ product, offer, quantity }) => {
-          const isLiked = liked.includes(String(offer.id));
+          const isLiked = isFavourite(String(product.id));
           const back = cashbackFor(offer, offer.price) * quantity;
           return (
             <article
@@ -101,20 +115,18 @@ export default function CartPage() {
               <div className="flex-1 min-w-0 py-2.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold">
-                    Sold by {offer.sellerName}
+                    Parduoda {offer.sellerName}
                   </p>
                   <div className="flex items-center text-white/60">
                     <button
                       type="button"
-                      aria-label="Add to wishlist"
-                      aria-pressed={isLiked}
-                      onClick={() =>
-                        setLiked((ids) =>
-                          isLiked
-                            ? ids.filter((id) => id !== String(offer.id))
-                            : [...ids, String(offer.id)],
-                        )
+                      aria-label={
+                        isLiked
+                          ? "Pašalinti iš mėgstamiausių"
+                          : "Pridėti prie mėgstamiausių"
                       }
+                      aria-pressed={isLiked}
+                      onClick={() => toggle(String(product.id))}
                       className="px-3 border-r border-white/20 cursor-pointer hover:text-white"
                     >
                       <Heart
@@ -123,7 +135,7 @@ export default function CartPage() {
                     </button>
                     <button
                       type="button"
-                      aria-label={`Remove ${product.title}`}
+                      aria-label={`Pašalinti ${product.title}`}
                       onClick={() => removeItem(offer.id)}
                       className="pl-3 cursor-pointer hover:text-red-400"
                     >
@@ -132,14 +144,15 @@ export default function CartPage() {
                   </div>
                 </div>
                 <h2 className="text-sm font-bold">
-                  {product.title} ({product.platform}) {product.region}
+                  {product.title} ({product.platform}){" "}
+                  {REGIONS[product.region] ?? product.region}
                 </h2>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="text-white/60">Digital product</span>
+                  <span className="text-white/60">Skaitmeninė prekė</span>
                   <div className="flex items-center gap-5 ml-auto">
                     <button
                       type="button"
-                      aria-label="Decrease quantity"
+                      aria-label="Sumažinti kiekį"
                       disabled={!decreaseItem || quantity <= 1}
                       onClick={() => decreaseItem?.(offer.id)}
                       className="cursor-pointer disabled:opacity-30 disabled:cursor-default"
@@ -149,7 +162,7 @@ export default function CartPage() {
                     <span className="text-sm">{quantity}</span>
                     <button
                       type="button"
-                      aria-label="Increase quantity"
+                      aria-label="Padidinti kiekį"
                       onClick={() => addItem(product, offer)}
                       className="cursor-pointer"
                     >
@@ -162,7 +175,7 @@ export default function CartPage() {
                 </div>
                 {back > 0 && (
                   <p className="text-xs text-lime-400">
-                    cashback: {formatPrice(back)}
+                    grįžta: {formatPrice(back)}
                   </p>
                 )}
               </div>
@@ -172,48 +185,24 @@ export default function CartPage() {
       </section>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="bg-[#361183] p-5 space-y-4">
-          <h2 className="font-black">Where should we deliver your order?</h2>
-          <label className="block text-xs">
-            Email <span className="text-white/50">*</span>
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full bg-[#2b0d68] px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-yellow-400"
-            />
-          </label>
-          <label className="flex items-center gap-2.5 text-xs text-white/60">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="w-5 h-5 accent-yellow-400"
-            />
-            Remember me
-          </label>
-        </div>
-
         <div className="bg-[#361183] divide-y divide-white/10">
           <div className="p-7 pb-4 space-y-3">
-            <h2 className="font-black">Summary</h2>
+            <h2 className="font-black">Suvestinė</h2>
             <button
               type="submit"
               className="w-full bg-yellow-400 hover:bg-yellow-300 text-black text-sm font-bold py-2 cursor-pointer"
             >
-              Proceed to payment
+              Pereiti prie apmokėjimo
             </button>
             <dl className="text-xs space-y-1.5">
               <div className="flex justify-between">
                 <dt>
-                  {count} {count === 1 ? "item" : "items"}
+                  {count} {itemWord(count)}
                 </dt>
                 <dd className="font-bold">{formatPrice(totalPrice)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt>Service fee</dt>
+                <dt>Aptarnavimo mokestis</dt>
                 <dd className="font-bold">{formatPrice(SERVICE_FEE)}</dd>
               </div>
             </dl>
@@ -221,12 +210,12 @@ export default function CartPage() {
 
           <div className="px-7 py-4 space-y-3">
             <div className="flex justify-between items-start">
-              <span className="text-sm font-bold">Total:</span>
+              <span className="text-sm font-bold">Iš viso:</span>
               <div className="text-right">
                 <div className="text-3xl font-black">{formatPrice(total)}</div>
                 {cashback > 0 && (
                   <div className="text-sm font-bold text-lime-400">
-                    cashback: {formatPrice(cashback)}
+                    grįžta: {formatPrice(cashback)}
                   </div>
                 )}
               </div>
@@ -236,12 +225,13 @@ export default function CartPage() {
                 checked: reviewInvite,
                 set: setReviewInvite,
                 label:
-                  "I agree to receive an email inviting me to review the service",
+                  "Sutinku gauti el. laišką su kvietimu įvertinti paslaugą",
               },
               {
                 checked: marketing,
                 set: setMarketing,
-                label: "I want to receive personal offers on the best games",
+                label:
+                  "Noriu gauti asmeninius pasiūlymus apie geriausius žaidimus",
               },
             ].map(({ checked, set, label }) => (
               <label
@@ -258,9 +248,9 @@ export default function CartPage() {
               </label>
             ))}
             <p className="text-xs text-white/60">
-              You can unsubscribe at any time. See our{" "}
+              Prenumeratos galite atsisakyti bet kada. Skaitykite{" "}
               <a href="#" className="text-yellow-400">
-                privacy notice
+                privatumo pranešimą
               </a>
               .
             </p>
@@ -273,7 +263,7 @@ export default function CartPage() {
               onClick={() => setShowCode((v) => !v)}
               className="w-full flex items-center gap-2.5 text-xs font-bold cursor-pointer"
             >
-              <TicketPercent className="w-5 h-5" /> Have a discount code?
+              <TicketPercent className="w-5 h-5" /> Turite nuolaidos kodą?
               <ChevronDown
                 className={`w-4 h-4 ml-auto ${showCode ? "rotate-180" : ""}`}
               />
@@ -281,19 +271,17 @@ export default function CartPage() {
             {showCode && (
               <div className="mt-3 flex gap-2">
                 <input
-                  aria-label="Discount code"
+                  aria-label="Nuolaidos kodas"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   className="flex-1 min-w-0 bg-[#2b0d68] px-3 py-2 text-sm"
                 />
                 <button
                   type="button"
-                  onClick={() =>
-                    setCodeMessage("Discount codes are not available yet.")
-                  }
+                  onClick={() => setCodeMessage("Nuolaidų kodai dar neveikia.")}
                   className="border border-white/60 px-3 text-xs font-bold cursor-pointer"
                 >
-                  Apply
+                  Taikyti
                 </button>
               </div>
             )}

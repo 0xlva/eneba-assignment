@@ -1,0 +1,866 @@
+{
+  "products": [
+    {
+      "id": "prod-1",
+      "slug": "elden-ring-steam-key-global",
+      "title": "ELDEN RING",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a0abf0396a718b8982fce0b80181d8cb.png",
+      "description": "Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring.",
+      "releaseDate": "2022-02-25",
+      "publisher": "Bandai Namco Entertainment",
+      "offers": [
+        {
+          "id": "off-1",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 34.99,
+          "originalPrice": 59.99,
+          "isFeatured": true
+        },
+        {
+          "id": "off-2",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 36.2,
+          "originalPrice": 59.99
+        }
+      ]
+    },
+    {
+      "id": "prod-2",
+      "slug": "cyberpunk-2077-phantom-liberty-pc",
+      "title": "Cyberpunk 2077: Phantom Liberty",
+      "platform": "Epic Games",
+      "region": "EUROPE",
+      "type": "DLC",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/f39b781760a403dedaa05587e8889c1a.png",
+      "description": "Spy-thriller expansion for Cyberpunk 2077 set in the dangerous district of Dogtown.",
+      "releaseDate": "2023-09-26",
+      "publisher": "CD PROJEKT RED",
+      "offers": [
+        {
+          "id": "off-3",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 21.49,
+          "originalPrice": 29.99,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-3",
+      "slug": "helldivers-2-steam-key",
+      "title": "HELLDIVERS 2",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/88804947ad9f43ab446f7ed938060ef8.jpg",
+      "description": "The Galaxy’s Last Line of Offence. Enlist in the Helldivers and join the fight for freedom.",
+      "releaseDate": "2024-02-08",
+      "publisher": "PlayStation PC LLC",
+      "offers": [
+        {
+          "id": "off-4",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 29.85,
+          "originalPrice": 39.99,
+          "isFeatured": true
+        },
+        {
+          "id": "off-5",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 31.0,
+          "originalPrice": 39.99
+        }
+      ]
+    },
+    {
+      "id": "prod-4",
+      "slug": "baldurs-gate-3",
+      "title": "Baldur's Gate 3",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/1a5e9d05fdce82f98b56382addb8c888.png",
+      "description": "Gather your party and return to the Forgotten Realms.",
+      "releaseDate": "2023-08-03",
+      "publisher": "Larian Studios",
+      "offers": [
+        {
+          "id": "off-6",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 44.99,
+          "originalPrice": 58.49,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-5",
+      "slug": "hogwarts-legacy",
+      "title": "Hogwarts Legacy",
+      "platform": "Steam",
+      "region": "EUROPE",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/27b13bb902631bcfeacb1fc53480c101.png",
+      "description": "An open-world action RPG set in the 1800s wizarding world.",
+      "releaseDate": "2023-02-10",
+      "publisher": "Warner Bros. Games",
+      "offers": [
+        {
+          "id": "off-7",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 24.9,
+          "originalPrice": 32.37,
+          "isFeatured": true
+        },
+        {
+          "id": "off-8",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 25.9,
+          "originalPrice": 32.37
+        }
+      ]
+    },
+    {
+      "id": "prod-6",
+      "slug": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a5bff26f8f2adb1ec19661b4c4bc9f86.png",
+      "description": "An epic tale of outlaw life at the dawn of the modern age.",
+      "releaseDate": "2019-12-05",
+      "publisher": "Rockstar Games",
+      "offers": [
+        {
+          "id": "off-9",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 19.75,
+          "originalPrice": 25.68,
+          "isFeatured": true
+        },
+        {
+          "id": "off-10",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 20.54,
+          "originalPrice": 25.68
+        },
+        {
+          "id": "off-11",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 21.33,
+          "originalPrice": 25.68
+        }
+      ]
+    },
+    {
+      "id": "prod-7",
+      "slug": "the-witcher-3-wild-hunt-complete-edition",
+      "title": "The Witcher 3: Wild Hunt Complete Edition",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/4904f82c12cecf6ec070fe77d7e913ce.png",
+      "description": "Hunt monsters as Geralt of Rivia, with both expansions included.",
+      "releaseDate": "2015-05-19",
+      "publisher": "CD PROJEKT RED",
+      "offers": [
+        {
+          "id": "off-12",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 11.4,
+          "originalPrice": 14.82,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-8",
+      "slug": "stardew-valley",
+      "title": "Stardew Valley",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/cf30b40a1573a32248fcd0ba94e67652.png",
+      "description": "Turn an overgrown farm into a thriving home.",
+      "releaseDate": "2016-02-26",
+      "publisher": "ConcernedApe",
+      "offers": [
+        {
+          "id": "off-13",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 8.2,
+          "originalPrice": 10.66,
+          "isFeatured": true
+        },
+        {
+          "id": "off-14",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 8.53,
+          "originalPrice": 10.66
+        }
+      ]
+    },
+    {
+      "id": "prod-9",
+      "slug": "hades-ii",
+      "title": "Hades II",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/ac0169aeecebc5576074bb1dce51e382.png",
+      "description": "Battle beyond the Underworld as the Princess of the dead.",
+      "releaseDate": "2025-09-25",
+      "publisher": "Supergiant Games",
+      "offers": [
+        {
+          "id": "off-15",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 22.6,
+          "originalPrice": 29.38,
+          "isFeatured": true
+        },
+        {
+          "id": "off-16",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 23.5,
+          "originalPrice": 29.38
+        },
+        {
+          "id": "off-17",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 24.41,
+          "originalPrice": 29.38
+        }
+      ]
+    },
+    {
+      "id": "prod-10",
+      "slug": "alan-wake-2",
+      "title": "Alan Wake 2",
+      "platform": "Epic Games",
+      "region": "EUROPE",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a7147fd59ab64d16e49e819733ad2187.png",
+      "description": "A survival horror story told from two sides.",
+      "releaseDate": "2023-10-27",
+      "publisher": "Epic Games Publishing",
+      "offers": [
+        {
+          "id": "off-18",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 27.3,
+          "originalPrice": 35.49,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-11",
+      "slug": "forza-horizon-5",
+      "title": "Forza Horizon 5",
+      "platform": "Xbox",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/6abd5c03e1414f4600add2d7956bb442.png",
+      "description": "Race across a vast open world inspired by Mexico.",
+      "releaseDate": "2021-11-09",
+      "publisher": "Xbox Game Studios",
+      "offers": [
+        {
+          "id": "off-19",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 32.5,
+          "originalPrice": 42.25,
+          "isFeatured": true
+        },
+        {
+          "id": "off-20",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 33.8,
+          "originalPrice": 42.25
+        }
+      ]
+    },
+    {
+      "id": "prod-12",
+      "slug": "halo-infinite",
+      "title": "Halo Infinite",
+      "platform": "Xbox",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/5e6f4ecb84c2cef4254267d8479a3fb4.png",
+      "description": "The Master Chief returns.",
+      "releaseDate": "2021-12-08",
+      "publisher": "Xbox Game Studios",
+      "offers": [
+        {
+          "id": "off-21",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 21.8,
+          "originalPrice": 28.34,
+          "isFeatured": true
+        },
+        {
+          "id": "off-22",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 22.67,
+          "originalPrice": 28.34
+        },
+        {
+          "id": "off-23",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 23.54,
+          "originalPrice": 28.34
+        }
+      ]
+    },
+    {
+      "id": "prod-13",
+      "slug": "starfield",
+      "title": "Starfield",
+      "platform": "Xbox",
+      "region": "EUROPE",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a5da7635c3838897d47e0f4e30e7c556.jpg",
+      "description": "Explore the stars in a space RPG.",
+      "releaseDate": "2023-09-06",
+      "publisher": "Bethesda Softworks",
+      "offers": [
+        {
+          "id": "off-24",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 29.95,
+          "originalPrice": 38.94,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-14",
+      "slug": "god-of-war-ragnarok",
+      "title": "God of War Ragnarök",
+      "platform": "PlayStation",
+      "region": "UNITED KINGDOM",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/fd93fd1de50e084dd7d3b0b9f6950450.png",
+      "description": "Kratos and Atreus face the coming of Ragnarök.",
+      "releaseDate": "2022-11-09",
+      "publisher": "Sony Interactive Entertainment",
+      "offers": [
+        {
+          "id": "off-25",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 48.7,
+          "originalPrice": 63.31,
+          "isFeatured": true
+        },
+        {
+          "id": "off-26",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 50.65,
+          "originalPrice": 63.31
+        }
+      ]
+    },
+    {
+      "id": "prod-15",
+      "slug": "marvels-spider-man-2",
+      "title": "Marvel's Spider-Man 2",
+      "platform": "PlayStation",
+      "region": "EUROPE",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/2572510b22e85f491270becf2fc166f7.png",
+      "description": "Peter Parker and Miles Morales swing into a new adventure.",
+      "releaseDate": "2023-10-20",
+      "publisher": "Sony Interactive Entertainment",
+      "offers": [
+        {
+          "id": "off-27",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 52.4,
+          "originalPrice": 68.12,
+          "isFeatured": true
+        },
+        {
+          "id": "off-28",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 54.5,
+          "originalPrice": 68.12
+        },
+        {
+          "id": "off-29",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 56.59,
+          "originalPrice": 68.12
+        }
+      ]
+    },
+    {
+      "id": "prod-16",
+      "slug": "elden-ring-shadow-of-the-erdtree",
+      "title": "Elden Ring: Shadow of the Erdtree",
+      "platform": "Steam",
+      "region": "GLOBAL",
+      "type": "DLC",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a0abf0396a718b8982fce0b80181d8cb.png",
+      "description": "An expansion set in the Land of Shadow. Requires the base game.",
+      "releaseDate": "2024-06-21",
+      "publisher": "Bandai Namco Entertainment",
+      "offers": [
+        {
+          "id": "off-30",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 28.9,
+          "originalPrice": 37.57,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-17",
+      "slug": "the-sims-4-cats-dogs",
+      "title": "The Sims 4: Cats & Dogs",
+      "platform": "EA App",
+      "region": "GLOBAL",
+      "type": "DLC",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/aeb677b971d71e2c19ebd36fdbd839e9.png",
+      "description": "Add pets to your Sims' lives. Requires the base game.",
+      "releaseDate": "2017-11-10",
+      "publisher": "Electronic Arts",
+      "offers": [
+        {
+          "id": "off-31",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 15.6,
+          "originalPrice": 20.28,
+          "isFeatured": true
+        },
+        {
+          "id": "off-32",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 16.22,
+          "originalPrice": 20.28
+        }
+      ]
+    },
+    {
+      "id": "prod-18",
+      "slug": "ea-sports-fc-26",
+      "title": "EA SPORTS FC 26",
+      "platform": "EA App",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/8d6927f9e4c3dd1842bbd5110937d2ec.png",
+      "description": "Club and international football.",
+      "releaseDate": "2025-09-26",
+      "publisher": "Electronic Arts",
+      "offers": [
+        {
+          "id": "off-33",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 34.2,
+          "originalPrice": 44.46,
+          "isFeatured": true
+        },
+        {
+          "id": "off-34",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 35.57,
+          "originalPrice": 44.46
+        },
+        {
+          "id": "off-35",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 36.94,
+          "originalPrice": 44.46
+        }
+      ]
+    },
+    {
+      "id": "prod-19",
+      "slug": "valorant-1000-points",
+      "title": "VALORANT 1000 Points",
+      "platform": "Riot Games",
+      "region": "EUROPE",
+      "type": "Game Points",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/b46469c5851be7facec604ceeef9aaaf.jpg",
+      "description": "Points for the VALORANT in-game store.",
+      "releaseDate": "2020-06-02",
+      "publisher": "Riot Games",
+      "offers": [
+        {
+          "id": "off-36",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 9.8,
+          "originalPrice": 9.8,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-20",
+      "slug": "league-of-legends-1380-rp",
+      "title": "League of Legends 1380 RP",
+      "platform": "Riot Games",
+      "region": "EUROPE",
+      "type": "Game Points",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/cf29ee336b07c0572c810f62f5543525.png",
+      "description": "Riot Points for League of Legends.",
+      "releaseDate": "2009-10-27",
+      "publisher": "Riot Games",
+      "offers": [
+        {
+          "id": "off-37",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 10.45,
+          "originalPrice": 10.45,
+          "isFeatured": true
+        },
+        {
+          "id": "off-38",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 10.87,
+          "originalPrice": 10.87
+        }
+      ]
+    },
+    {
+      "id": "prod-21",
+      "slug": "roblox-2000-robux",
+      "title": "Roblox 2000 Robux",
+      "platform": "Roblox",
+      "region": "GLOBAL",
+      "type": "Game Points",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/4d3767318b2f7769ae8413ac4c145f57.png",
+      "description": "Robux to spend on Roblox.",
+      "releaseDate": "2006-09-01",
+      "publisher": "Roblox Corporation",
+      "offers": [
+        {
+          "id": "off-39",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 18.36,
+          "originalPrice": 18.36,
+          "isFeatured": true
+        },
+        {
+          "id": "off-40",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 19.09,
+          "originalPrice": 19.09
+        },
+        {
+          "id": "off-41",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 19.83,
+          "originalPrice": 19.83
+        }
+      ]
+    },
+    {
+      "id": "prod-22",
+      "slug": "minecraft-java-bedrock-edition",
+      "title": "Minecraft: Java & Bedrock Edition",
+      "platform": "Microsoft Store",
+      "region": "GLOBAL",
+      "type": "Game Key",
+      "coverImage": "https://cdn2.steamgriddb.com/grid/a73027901f88055aaa0fd1a9e25d36c7.png",
+      "description": "Build, explore and survive in a world made of blocks.",
+      "releaseDate": "2011-11-18",
+      "publisher": "Mojang Studios",
+      "offers": [
+        {
+          "id": "off-42",
+          "sellerName": "KeyVault_EU",
+          "sellerRating": 99.8,
+          "salesCount": 14200,
+          "price": 15.64,
+          "originalPrice": 20.33,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-23",
+      "slug": "steam-wallet-gift-card-20-eur",
+      "title": "Steam Wallet Gift Card 20 EUR",
+      "platform": "Steam",
+      "region": "EUROPE",
+      "type": "Gift Card",
+      "coverImage": "https://m.media-amazon.com/images/I/713DUc2NhkL.jpg",
+      "description": "Add 20 EUR to a Steam Wallet.",
+      "releaseDate": "2012-01-01",
+      "publisher": "Valve",
+      "offers": [
+        {
+          "id": "off-43",
+          "sellerName": "PixelDeals",
+          "sellerRating": 98.5,
+          "salesCount": 4310,
+          "price": 20.9,
+          "originalPrice": 20.9,
+          "isFeatured": true
+        },
+        {
+          "id": "off-44",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 21.74,
+          "originalPrice": 21.74
+        }
+      ]
+    },
+    {
+      "id": "prod-24",
+      "slug": "playstation-store-gift-card-50-eur",
+      "title": "PlayStation Store Gift Card 50 EUR",
+      "platform": "PlayStation",
+      "region": "EUROPE",
+      "type": "Gift Card",
+      "coverImage": "https://picfit.topocentras.lt/xcdn-cgi/image/fit=contain,format=auto,quality=85/media/catalog/product/l/i/live_wtu_hanging_card_perforated_50_fin_1_221661_1551096113.png",
+      "description": "Add 50 EUR to a PlayStation Network wallet.",
+      "releaseDate": "2012-01-01",
+      "publisher": "Sony Interactive Entertainment",
+      "offers": [
+        {
+          "id": "off-45",
+          "sellerName": "NightCityKeys",
+          "sellerRating": 99.6,
+          "salesCount": 8900,
+          "price": 49.2,
+          "originalPrice": 49.2,
+          "isFeatured": true
+        },
+        {
+          "id": "off-46",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 51.17,
+          "originalPrice": 51.17
+        },
+        {
+          "id": "off-47",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 53.14,
+          "originalPrice": 53.14
+        }
+      ]
+    },
+    {
+      "id": "prod-25",
+      "slug": "xbox-gift-card-25-usd",
+      "title": "Xbox Gift Card 25 USD",
+      "platform": "Xbox",
+      "region": "NORTH AMERICA",
+      "type": "Gift Card",
+      "coverImage": "https://cdn.startselect.com/production/products/images/27f68/64407/3875095608.png",
+      "description": "Add 25 USD to a Microsoft account.",
+      "releaseDate": "2013-01-01",
+      "publisher": "Microsoft",
+      "offers": [
+        {
+          "id": "off-48",
+          "sellerName": "SuperEarthStore",
+          "sellerRating": 99.9,
+          "salesCount": 22100,
+          "price": 22.75,
+          "originalPrice": 22.75,
+          "isFeatured": true
+        }
+      ]
+    },
+    {
+      "id": "prod-26",
+      "slug": "nintendo-eshop-card-25-eur",
+      "title": "Nintendo eShop Card 25 EUR",
+      "platform": "Nintendo",
+      "region": "EUROPE",
+      "type": "Gift Card",
+      "coverImage": "https://m.media-amazon.com/images/I/61nzii7G5VL._AC_UF894,1000_QL80_.jpg",
+      "description": "Add 25 EUR to a Nintendo account.",
+      "releaseDate": "2012-01-01",
+      "publisher": "Nintendo",
+      "offers": [
+        {
+          "id": "off-49",
+          "sellerName": "GamerDrop",
+          "sellerRating": 97.9,
+          "salesCount": 1950,
+          "price": 24.3,
+          "originalPrice": 24.3,
+          "isFeatured": true
+        },
+        {
+          "id": "off-50",
+          "sellerName": "Lotkeys",
+          "sellerRating": 99.1,
+          "salesCount": 7600,
+          "price": 25.27,
+          "originalPrice": 25.27
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "blk-hero",
+      "type": "hero_banner",
+      "title": "Weekend Flash Deals — Up to 80% Off",
+      "subtitle": "Instant digital delivery. Trusted global sellers.",
+      "bannerImage": "https://xboxwire.thesourcemediaassets.com/sites/2/2025/12/TGA_KEY_ART_Logo_NODate-JPG-4570162e8af0336f58ae-scaled.jpg",
+      "ctaLink": "/store"
+    },
+    {
+      "id": "blk-bestsellers",
+      "type": "product_carousel",
+      "title": "Populiariausi žaidimai",
+      "subtitle": "Most popular keys right now",
+      "productIds": ["prod-1", "prod-3", "prod-2", "prod-4", "prod-6", "prod-8"]
+    },
+    {
+      "id": "blk-bestsellers2",
+      "type": "product_carousel",
+      "title": "Dovanų kortelės ir taškai",
+      "subtitle": "Top up your account",
+      "productIds": [
+        "prod-19",
+        "prod-20",
+        "prod-21",
+        "prod-23",
+        "prod-24",
+        "prod-25",
+        "prod-26"
+      ]
+    }
+  ],
+  "promos": {
+    "blk-hero": [
+      {
+        "id": "promo-1",
+        "eyebrow": "eneba",
+        "title": "MEGA ŽAIDIMAS",
+        "subtitle": "PS5, Switch 2 ir 100 € kortelės",
+        "to": "/store?q=Konkursas",
+        "image": "https://imgproxy.eneba.games/t_DmEOWGsH0oDByt-nu1DThm-1AT0xvGfdPRt2nDlEg/c:200:400:nowe:1800:0/czM6Ly9zbGlkZXIu/ZW5lYmEuZ2FtZXMv/eFRfVTZvS256Tm9Y/bllmWVNOeTlicFBX/aEQteUFGc2VxU25h/c0xNbnFCTS5qcGc",
+        "gradientFrom": "#2A0866",
+        "gradientVia": "#4C119E",
+        "gradientTo": "#1D0749",
+        "accentColor": "#FAD318"
+      },
+      {
+        "id": "promo-2",
+        "eyebrow": "Surfshark × eneba",
+        "title": "VPN vos už €0.03!",
+        "subtitle": "Saugus naršymas ir žaidimai",
+        "to": "/store?q=Surfshark+VPN",
+        "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80",
+        "gradientFrom": "#071E26",
+        "gradientVia": "#0D3542",
+        "gradientTo": "#081921",
+        "accentColor": "#29E3B2"
+      },
+      {
+        "id": "promo-3",
+        "eyebrow": "NAUJAS PASIŪLYMAS",
+        "title": "KAS 24 VAL!",
+        "subtitle": "Riboto laiko šventinės nuolaidos",
+        "to": "/store?maxPrice=25",
+        "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
+        "gradientFrom": "#4A0D1C",
+        "gradientVia": "#7A162E",
+        "gradientTo": "#260710",
+        "accentColor": "#8CE62E"
+      }
+    ]
+  }
+}

@@ -21,6 +21,7 @@ import CheckoutPage from "./pages/CheckoutPage";
 import OrdersPage from "./pages/OrdersPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import FavouritesPage from "./pages/FavouritesPage";
 
 const RequireAuth: React.FC<{ children: React.ReactElement }> = ({
   children,
@@ -92,6 +93,14 @@ export default function App() {
 
                 <Route element={<PageContainer />}>
                   <Route path="/store" element={<StorePage />} />
+                  <Route
+                    path="/favourites"
+                    element={
+                      <div className="max-w-page mx-auto px-4 py-6">
+                        <FavouritesPage />
+                      </div>
+                    }
+                  />
                   <Route path="/product/:slug" element={<ProductPage />} />
                   <Route
                     path="/orders"

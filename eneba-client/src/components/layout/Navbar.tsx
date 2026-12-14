@@ -2,19 +2,20 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
-  LogOut,
-  Package,
+  Menu,
   User,
   X,
+  ChevronRight,
   Gamepad2,
   Monitor,
   Gift,
   Percent,
-  ChevronRight,
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { CartIcon, HeartIcon } from "../../components/icons";
+import AccountMenu from "./AccountMenu";
+import { useFavourites } from "../../hooks/useFavourites";
 
 interface NavFilterItem {
   label: string;
@@ -23,7 +24,7 @@ interface NavFilterItem {
 }
 
 const STORE_NAV_FILTERS: NavFilterItem[] = [
-  { label: "Žaidimai", to: "/store?type=Game" },
+  { label: "Žaidimai", to: "/store?type=Game+Key" },
   { label: "Progr. įranga", to: "/store?type=Software" },
   { label: "E. kortelės", to: "/store?type=Gift+Card" },
 ];
@@ -37,20 +38,15 @@ const DRAWER_PLATFORMS = [
   { label: "Nintendo", to: "/store?platform=Nintendo" },
 ];
 
-const DRAWER_TYPES = [
-  { label: "Žaidimų raktai", to: "/store?type=Game+Key", icon: Gamepad2 },
-  { label: "Papildymai (DLC)", to: "/store?type=DLC", icon: Monitor },
-  { label: "E. dovanų kortelės", to: "/store?type=Gift+Card", icon: Gift },
-  { label: "Išpardavimai iki 25 €", to: "/store?maxPrice=25", icon: Percent },
-];
-
 export default function Navbar() {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") || "");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const navigate = useNavigate();
   const { totalCount } = useCart();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated } = useAuth();
+  const favouriteCount = useFavourites().ids.length;
 
   useEffect(() => {
     setQuery(searchParams.get("q") || "");
@@ -77,39 +73,54 @@ export default function Navbar() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    setSearchOpen(false);
     navigate(`/store?q=${encodeURIComponent(query.trim())}`);
   };
+
+  const searchForm = (className: string, autoFocus = false) => (
+    <form onSubmit={handleSearch} className={`relative ${className}`}>
+      <Search className="w-5 h-5 text-white/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <input
+        type="text"
+        value={query}
+        autoFocus={autoFocus}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Ieškoti žaidimų, papildymų ir daugiau"
+        className="w-full h-12 bg-transparent border border-white/85 focus:border-eneba-accent rounded-none pl-11 pr-4 text-base lg:text-[20px] font-[600] text-white placeholder-white/55 outline-none transition"
+      />
+    </form>
+  );
+
+  const iconButton =
+    "relative p-2 rounded-full transition-colors text-white hover:text-eneba-accent cursor-pointer";
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full">
         {/* Top Main Bar */}
         <div className="w-full bg-[#4618AC]">
-          <div className="max-w-page mx-auto px-4 h-[105px] flex items-center justify-between gap-4">
-            {/* Left: Logo + Search + Locale */}
-            <div className="flex items-center gap-5 flex-1">
+          <div className="max-w-page mx-auto px-4 h-14 lg:h-[105px] flex items-center justify-between gap-4">
+            {/* Left: Menu (mobile) + Logo + Search + Locale (desktop) */}
+            <div className="flex items-center gap-3 lg:gap-5 flex-1">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Atidaryti meniu"
+                className="lg:hidden p-1 text-[#ffd814] cursor-pointer"
+              >
+                <Menu className="w-6 h-6" />
+              </button>
+
               <Link
                 to="/"
-                className="text-[36px] font-black tracking-tight flex items-center gap-1.5 shrink-0"
+                className="text-[24px] lg:text-[36px] font-black tracking-tight flex items-center gap-1.5 shrink-0"
               >
                 <span>
                   eneba<span className="text-eneba-accent">.</span>
                 </span>
               </Link>
 
-              <form
-                onSubmit={handleSearch}
-                className="flex-1 max-w-xl relative"
-              >
-                <Search className="w-5 h-5 text-white/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Ieškoti žaidimų, papildymų ir daugiau"
-                  className="w-full h-12.5 bg-transparent border border-white/85 focus:border-eneba-accent rounded-none pl-11 pr-4 text-[20px] font-[600] text-white placeholder-white/55 outline-none transition"
-                />
-              </form>
+              {searchForm("hidden lg:block flex-1 max-w-xl")}
 
               <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-white/95 shrink-0 select-none">
                 <span
@@ -126,102 +137,91 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Right: Wishlist, Cart, Profile */}
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                to="/store"
-                title="Pageidavimų sąrašas"
-                className="p-2 rounded-full transition-colors text-white hover:text-eneba-accent"
+            {/* Right: Search (mobile), Wishlist, Cart, Profile */}
+            <div className="flex items-center gap-1 lg:gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(!searchOpen)}
+                aria-label="Paieška"
+                aria-expanded={searchOpen}
+                className={`lg:hidden ${iconButton}`}
               >
-                <HeartIcon className="w-5 h-5" />
-              </Link>
+                <Search className="w-6 h-6" />
+              </button>
 
               <Link
-                to="/cart"
-                title="Krepšelis"
-                className="p-2 rounded-full transition-colors text-white hover:text-eneba-accent"
+                to="/favourites"
+                title="Pageidavimų sąrašas"
+                className={iconButton}
               >
-                <CartIcon className="w-5 h-5" />
+                <HeartIcon className="w-6 h-6 lg:w-5 lg:h-5" />
+                {favouriteCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#D32252] text-white text-[11px] font-extrabold w-[18px] h-[18px] rounded-full flex items-center justify-center">
+                    {favouriteCount}
+                  </span>
+                )}
+              </Link>
+
+              <Link to="/cart" title="Krepšelis" className={iconButton}>
+                <CartIcon className="w-6 h-6 lg:w-5 lg:h-5" />
                 {totalCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-eneba-accent text-eneba-bg text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[#D32252] text-white text-[11px] font-extrabold w-[18px] h-[18px] rounded-full flex items-center justify-center">
                     {totalCount}
                   </span>
                 )}
               </Link>
 
               {isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <Link
-                    to="/orders"
-                    title="Mano raktai"
-                    className="hidden sm:flex items-center gap-1.5 text-xs font-bold bg-[#3B1296] hover:bg-eneba-card px-3 py-1.5 rounded-full border border-white/20 transition"
-                  >
-                    <Package className="w-3.5 h-3.5 text-eneba-teal" />
-                    <span>Mano raktai</span>
-                  </Link>
-
-                  <Link
-                    to="/orders"
-                    title={user?.username || "Paskyra"}
-                    className="w-9 h-9 rounded-full bg-[#5D737E] border-2 border-white/80 flex items-center justify-center text-xs font-black text-white uppercase overflow-hidden"
-                  >
-                    {user?.username?.slice(0, 2) || "U"}
-                  </Link>
-
-                  <button
-                    onClick={logout}
-                    title="Atsijungti"
-                    className="p-1.5 hover:bg-white/10 rounded-full text-white/80 hover:text-white transition cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                </div>
+                <AccountMenu />
               ) : (
-                <div className="flex items-center gap-2 text-[14px] font-bold font-[metropolis] whitespace-nowrap shrink-0">
-                  <div className="flex items-center gap-1.5 hover:text-eneba-accent-hover">
-                    <User className="w-5 h-5 stroke-[2] shrink-0" />
+                <>
+                  <Link
+                    to="/login"
+                    aria-label="Prisijungti"
+                    className={`lg:hidden ${iconButton}`}
+                  >
+                    <User className="w-6 h-6" />
+                  </Link>
+
+                  <div className="hidden lg:flex items-center gap-2 text-[14px] font-bold font-[metropolis] whitespace-nowrap shrink-0">
                     <Link
                       to="/login"
-                      className="text-white hover:text-eneba-accent-hover"
+                      className="flex items-center gap-1.5 text-white hover:text-eneba-accent-hover"
                     >
+                      <User className="w-5 h-5 stroke-[2] shrink-0" />
                       Prisijungti
                     </Link>
+                    <span className="text-white font-normal select-none text-[20px]">
+                      |
+                    </span>
+                    <Link
+                      to="/register"
+                      className="text-white hover:text-eneba-accent transition"
+                    >
+                      Registruotis
+                    </Link>
                   </div>
-                  <span className="text-white font-normal select-none text-[20px]">
-                    |
-                  </span>
-                  <Link
-                    to="/register"
-                    className="text-white hover:text-eneba-accent transition"
-                  >
-                    Registruotis
-                  </Link>
-                </div>
+                </>
               )}
             </div>
           </div>
+
+          {searchOpen && (
+            <div className="lg:hidden px-4 pb-3">
+              {searchForm("w-full", true)}
+            </div>
+          )}
         </div>
 
-        {/* Bottom Store Filters Strip */}
-        <nav className="w-full bg-[#341281] ">
+        {/* Bottom Store Filters Strip (desktop) */}
+        <nav className="hidden lg:block w-full bg-[#341281]">
           <div className="max-w-page mx-auto px-2 h-11 flex items-center overflow-x-auto no-scrollbar text-[16px] font-[Metropolis] text-white/95 whitespace-nowrap">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-[11px] p-[10px] font-[Metropolis] text-[16px] h-[50px] font-medium text-[#e4dff5] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent cursor-pointer select-none"
+              className="inline-flex items-center gap-[11px] p-[10px] h-[50px] font-medium text-[#e4dff5] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent cursor-pointer select-none"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                className="size-6 shrink-0 opacity-70"
-                aria-hidden="true"
-              >
-                <path d="M2.25 6h19.5M2.25 12h19.5M2.25 18h19.5" />
-              </svg>
+              <Menu className="size-6 shrink-0 opacity-70" />
               <span>Kategorijos</span>
             </button>
 
@@ -229,7 +229,7 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="p-[10px] inline-flex items-center gap-1.5 h-[50px] text-[16px] font-[400] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent"
+                className="p-[10px] inline-flex items-center gap-1.5 h-[50px] font-[400] antialiased hover:bg-[#1f0a4d] hover:text-eneba-accent"
               >
                 <span>{item.label}</span>
                 {item.badge && (
@@ -265,10 +265,8 @@ export default function Navbar() {
           }`}
         >
           {/* Drawer Header */}
-          <div className="h-[72px] px-5 bg-[#4618AC] flex items-center justify-between border-b border-white/10 shrink-0">
-            <div className="flex items-center gap-2 font-black text-lg">
-              <span>Kategorijos</span>
-            </div>
+          <div className="h-[72px] px-5 flex items-center justify-between border-b border-white/10 shrink-0">
+            <span className="font-black text-lg">Kategorijos</span>
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
@@ -282,28 +280,18 @@ export default function Navbar() {
           {/* Drawer Content */}
           <div className="flex-1 overflow-y-auto p-5 space-y-6">
             {/* Platforms */}
-            <div>
-              <div className="space-y-1">
-                {DRAWER_PLATFORMS.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.to}
-                    onClick={() => setDrawerOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-white/90 hover:text-eneba-accent"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronRight className="w-4 h-4 text-white/100" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-            {/* Types */}
-            <div>
-              <div className="space-y-1">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-white/50 mb-2.5">
-                  to be done
-                </span>
-              </div>
+            <div className="space-y-1">
+              {DRAWER_PLATFORMS.map((item) => (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-white/90 hover:text-eneba-accent"
+                >
+                  <span>{item.label}</span>
+                  <ChevronRight className="w-4 h-4 text-white" />
+                </Link>
+              ))}
             </div>
           </div>
         </aside>

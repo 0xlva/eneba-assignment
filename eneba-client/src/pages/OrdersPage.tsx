@@ -19,11 +19,11 @@ export default function OrdersPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <h1 className="text-2xl font-black">My Orders & Digital Keys</h1>
+      <h1 className="text-2xl font-black">Mano užsakymai ir raktai</h1>
 
       {orders.length === 0 ? (
         <div className="bg-eneba-surface p-8 rounded-xl border border-white/10 text-center text-white/60">
-          You haven't purchased any keys yet.
+          Tu neturi jokių užsakymų.
         </div>
       ) : (
         orders.map((order) => (
@@ -41,7 +41,7 @@ export default function OrdersPage() {
                 </span>
               </div>
               <span className="font-bold">
-                Total: €{order.total.toFixed(2)}
+                Iš viso: {order.total.toFixed(2)}€
               </span>
             </div>
 
@@ -54,7 +54,7 @@ export default function OrdersPage() {
                   <div>
                     <h3 className="font-bold">{item.productTitle}</h3>
                     <p className="text-xs text-white/60">
-                      {item.platform} • Seller: {item.sellerName}
+                      {item.platform} • Pardavėjas: {item.sellerName}
                     </p>
                   </div>
 

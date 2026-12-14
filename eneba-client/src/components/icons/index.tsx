@@ -59,11 +59,15 @@ export function WishlistBadge({
       {/* ribbon and border */}
       <path
         d="M.5.5h47v62.5L24 45.5.5 63V.5Z"
-        className="fill-black/60 stroke-white/20"
+        className={
+          saved
+            ? "fill-[#2bbd97] stroke-[#2bbd97]"
+            : "fill-black/60 stroke-white/20"
+        }
       />
       {/* heart fill */}
       <path
-        className={saved ? "fill-red-500" : "fill-transparent"}
+        className={saved ? "fill-white" : "fill-transparent"}
         d="M35.3 18.08a6.57 6.57 0 0 0-10.44-1.71l-.86.78-.83-.76a6.53 6.53 0 0 0-5.69-1.8 6.45 6.45 0 0 0-3.57 10.95l9.37 9.66a1 1 0 0 0 1.44 0l9.36-9.64a6.4 6.4 0 0 0 1.22-7.48Z"
       />
       {/* heart outline */}

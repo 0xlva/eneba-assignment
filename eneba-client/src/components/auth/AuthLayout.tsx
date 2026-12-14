@@ -1,5 +1,6 @@
 import { Globe } from "lucide-react";
 import { Outlet } from "react-router-dom";
+import SearchBar from "../layout/SearchBar";
 
 const FOOTER_LINKS = ["Į parduotuvę"];
 
@@ -27,7 +28,9 @@ export default function AuthLayout() {
             {label}
           </a>
         ))}
-        <span className="text-xs">Mokomasis projektas.</span>
+        <span className="text-xs">
+          Eneba {new Date().getFullYear()}. Mokomasis projektas.
+        </span>
       </footer>
     </div>
   );

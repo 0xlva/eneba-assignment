@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { apiRequest, getAuthToken, setAuthToken } from "../api/client";
+import { getAuthToken, setAuthToken } from "../api/client";
+import { authService } from "../api/services";
 import type { User } from "../types/marketplace";
 
 interface AuthContextValue {
@@ -16,63 +17,49 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function parseJwtPayload(token: string): User | null {
+// Reads the stored session so a page refresh stays signed in.
+function readStoredUser(): User | null {
+  const token = getAuthToken();
+  if (!token) return null;
   try {
-    const base64Url = token.split(".")[1];
-    const json = atob(base64Url.replace(/-/g, "+").replace(/_/g, "/"));
-    const payload = JSON.parse(json);
-    if (payload.exp && payload.exp * 1000 < Date.now()) return null;
-    return {
-      id: payload.sub,
-      email: payload.email,
-      username: payload.username,
-    };
+    const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    // Decode as UTF-8 so names with letters like š or ž stay intact
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    const payload = JSON.parse(new TextDecoder().decode(bytes));
+    if (payload.exp && payload.exp * 1000 > Date.now()) {
+      return {
+        id: payload.sub,
+        email: payload.email,
+        username: payload.username,
+      };
+    }
   } catch {
-    return null;
+    // malformed token
   }
-}
-
-function createMockJwt(user: User): string {
-  const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
-  const payload = btoa(
-    JSON.stringify({
-      sub: user.id,
-      email: user.email,
-      username: user.username,
-      exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24,
-    }),
-  );
-  return `${header}.${payload}.mock_signature`;
+  setAuthToken(null);
+  return null;
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(readStoredUser);
 
+  // Sign out if the server no longer accepts the stored token
   useEffect(() => {
     const token = getAuthToken();
-    if (token) {
-      const parsed = parseJwtPayload(token);
-      if (parsed) setUser(parsed);
-      else setAuthToken(null);
-    }
+    if (!token) return;
+    authService.me().catch((err: Error) => {
+      if (err.message.includes("(401)") && getAuthToken() === token) {
+        setAuthToken(null);
+        setUser(null);
+      }
+    });
   }, []);
 
   const login = async (email: string, password: string) => {
-    const { token } = await apiRequest<{ token: string }>(
-      "/auth/login",
-      () => ({
-        token: createMockJwt({
-          id: "usr-101",
-          email,
-          username: email.split("@")[0],
-        }),
-      }),
-      { method: "POST", body: JSON.stringify({ email, password }) },
-    );
-    setAuthToken(token);
-    setUser(parseJwtPayload(token));
+    const session = await authService.login(email, password);
+    setUser(session.user);
   };
 
   const register = async (
@@ -80,19 +67,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     email: string,
     password: string,
   ) => {
-    const { token } = await apiRequest<{ token: string }>(
-      "/auth/register",
-      () => ({
-        token: createMockJwt({ id: `usr-${Date.now()}`, email, username }),
-      }),
-      { method: "POST", body: JSON.stringify({ username, email, password }) },
-    );
-    setAuthToken(token);
-    setUser(parseJwtPayload(token));
+    const session = await authService.register(username, email, password);
+    setUser(session.user);
   };
 
   const logout = () => {
-    setAuthToken(null);
+    authService.logout();
     setUser(null);
   };
 

@@ -2,23 +2,29 @@ import React from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../../types/marketplace";
 import { WishlistBadge } from "../../components/icons";
+import { useFavourites } from "../../hooks/useFavourites";
+import { useCart } from "../../context/CartContext";
 
 interface ProductCardProps {
   product: Product;
   onAddToCart?: (product: Product) => void;
-  onToggleFavorite?: (product: Product) => void;
-  isFavorite?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onAddToCart,
-  onToggleFavorite,
-  isFavorite = false,
 }) => {
   const bestOffer = [...product.offers].sort((a, b) => a.price - b.price)[0];
   // Assumes an optional `cashback?: number` field on Offer (add it to your types).
   const cashback = (bestOffer as { cashback?: number } | undefined)?.cashback;
+  const { isFavourite, toggle } = useFavourites();
+  const favorite = isFavourite(product.id);
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    if (onAddToCart) onAddToCart(product);
+    else if (bestOffer) addItem(product, bestOffer);
+  };
 
   return (
     // Fixed-size card. The cover fills it from behind; the lower block (strip +
@@ -41,11 +47,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Favorite (hover only) */}
       <button
         type="button"
-        aria-label={isFavorite ? "Remove from wishlist" : "Add to wishlist"}
-        onClick={() => onToggleFavorite?.(product)}
-        className="absolute right-2 opacity-0 group-hover:opacity-100 bg-transparent group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition"
+        aria-label={
+          favorite ? "Pašalinti iš mėgstamiausių" : "Pridėti prie mėgstamiausių"
+        }
+        aria-pressed={favorite}
+        onClick={() => toggle(product.id)}
+        className={`absolute right-2 cursor-pointer transition ${
+          favorite
+            ? "opacity-100"
+            : "opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+        }`}
       >
-        <WishlistBadge className="w-10" />
+        <WishlistBadge className="block w-10" saved={favorite} />
       </button>
 
       {/* Sliding lower block */}
@@ -66,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <path d="M3 4v5h5" />
               <circle cx="12" cy="12" r="2.5" />
             </svg>
-            Cashback
+            Grįžta
           </span>
         )}
 
@@ -90,15 +103,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           <div className="mt-3">
             <span className="block text-xs font-semibold text-white/60">
-              From
+              Nuo
             </span>
             <div className="flex items-center gap-2">
               <span className="text-[26px] leading-tight font-extrabold">
-                €{bestOffer?.price.toFixed(2)}
+                {bestOffer?.price.toFixed(2)}€
               </span>
               <span
                 className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-white/50 text-[10px] font-bold text-white/60"
-                title="Price info"
+                title="Kainos informacija"
               >
                 i
               </span>
@@ -113,16 +126,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="h-28 flex flex-col gap-2 px-4 pt-2 bg-[#1f0f52]">
           <button
             type="button"
-            onClick={() => onAddToCart?.(product)}
-            className="h-11 w-full bg-[#fad318] hover:bg-[#f0a613] text-[#1a1a2e] text-sm font-extrabold transition"
+            onClick={handleAddToCart}
+            disabled={!bestOffer}
+            className="h-11 w-full bg-[#fad318] hover:bg-[#f0a613] text-[#1a1a2e] text-sm font-extrabold transition cursor-pointer disabled:opacity-50"
           >
-            Add to cart
+            Pridėti į krepšelį
           </button>
           <Link
             to={`/product/${product.slug}`}
             className="h-11 w-full flex items-center justify-center border border-white/90 hover:border-[#fad318] bg-[#1a0b45] text-sm font-extrabold transition"
           >
-            View offers
+            Peržiūrėti pasiūlymus
           </Link>
         </div>
       </div>

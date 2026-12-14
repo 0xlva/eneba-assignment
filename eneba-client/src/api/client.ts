@@ -1,4 +1,3 @@
-const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export function getAuthToken(): string | null {
@@ -12,14 +11,8 @@ export function setAuthToken(token: string | null): void {
 
 export async function apiRequest<T>(
   endpoint: string,
-  mockResolver: () => Promise<T> | T,
   options: RequestInit = {},
 ): Promise<T> {
-  if (USE_MOCK) {
-    await new Promise((res) => setTimeout(res, 200)); // Simulate network latency
-    return mockResolver();
-  }
-
   const token = getAuthToken();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",

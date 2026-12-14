@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
 
 const INPUT =
@@ -33,36 +34,30 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         await login(email, password);
       }
       navigate(redirectTo, { replace: true });
-    } catch {
-      setError(
-        isRegister
-          ? "Could not create the account. Please try again."
-          : "Could not sign in. Check your email and password.",
-      );
+    } catch (err) {
+      const message = (err as Error).message;
+      const json = message.match(/\{.*\}/)?.[0];
+      setError(json ? JSON.parse(json).error : message);
       setSubmitting(false);
     }
   };
 
   return (
     <>
-      <h1 className="text-xl font-black">
-        {isRegister ? "Create account" : "Sign in"}
-      </h1>
-      <p className="text-xs font-bold text-white/60 mb-7">
-        {isRegister ? "Already have an account? " : "New user? "}
-        <Link
-          to={isRegister ? "/login" : "/register"}
-          state={location.state}
-          className="text-yellow-400 hover:underline"
-        >
-          {isRegister ? "Sign in" : "Create an account"}
-        </Link>
-      </p>
-
-      <div className="flex items-center gap-2 my-6 text-xs text-white/30">
-        <span className="h-px flex-1 bg-white/15" />
-        or
-        <span className="h-px flex-1 bg-white/15" />
+      <div className="mb-[25px]">
+        <p className="text-[21px] font-black">
+          {isRegister ? "Sukurti paskyra" : "Prisijungti"}
+        </p>
+        <p className="text-xs font-bold text-white/60 mb-7">
+          {isRegister ? "Jau turi paskyra? " : "Naujas vartotojas? "}
+          <Link
+            to={isRegister ? "/login" : "/register"}
+            state={location.state}
+            className="text-yellow-400 hover:underline"
+          >
+            {isRegister ? "Prisijungti" : "Sukurti paskyra"}
+          </Link>
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -71,7 +66,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             type="text"
             required
             aria-label="Username"
-            placeholder="Username"
+            placeholder="Vartotojo vardas"
             autoComplete="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -82,7 +77,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           type="email"
           required
           aria-label="Email"
-          placeholder="Email"
+          placeholder="El. paštas"
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -91,8 +86,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <input
           type="password"
           required
+          minLength={isRegister ? 8 : undefined}
           aria-label="Password"
-          placeholder="Password"
+          placeholder="Slaptažodis"
           autoComplete={isRegister ? "new-password" : "current-password"}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -106,9 +102,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full !mt-6 h-9 bg-yellow-400 hover:bg-yellow-300 text-black text-sm font-bold cursor-pointer disabled:opacity-60"
+          className="w-full !mt-6 h-9 bg-[#fad318] hover:bg-[#f5a623] text-black text-sm font-bold cursor-pointer disabled:opacity-60"
         >
-          {isRegister ? "Create account" : "Sign in"}
+          {isRegister ? "Sukurti paskyra" : "Prisijungti"}
         </button>
       </form>
     </>

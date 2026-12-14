@@ -3,27 +3,86 @@ import { useSearchParams } from "react-router-dom";
 import { marketplaceService } from "../api/services";
 import type { Product } from "../types/marketplace";
 import { ProductCard } from "../components/product/ProductCard";
+import { FilterSidebar } from "../components/store/FilterSidebar";
+import type { Option } from "../components/store/FilterSidebar";
+
+const PRODUCT_TYPES = ["Game Key", "DLC", "Gift Card"];
+
+function countBy(
+  values: string[],
+  items: Product[],
+  get: (p: Product) => string | undefined,
+): Option[] {
+  return values.map((value) => ({
+    value,
+    count: items.filter((p) => get(p) === value).length,
+  }));
+}
 
 export default function StorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState<Product[]>([]);
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   const q = searchParams.get("q") || "";
-  const platform = searchParams.get("platform") || "ALL";
   const region = searchParams.get("region") || "ALL";
-  const maxPrice = Number(searchParams.get("maxPrice")) || 100;
   const sort = searchParams.get("sort") || "featured";
+  const minPrice = searchParams.get("minPrice") || "";
+  const maxPrice = searchParams.get("maxPrice") || "";
+  const selectedTypes = searchParams.getAll("type");
+  const selectedPlatforms = searchParams.getAll("platform");
 
+  // Platform, type and price are filtered below so the counts can be computed.
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     marketplaceService
-      .getProducts({ search: q, platform, region, maxPrice, sort })
+      .getProducts({
+        search: q,
+        platform: "ALL",
+        region,
+        maxPrice: Number.MAX_SAFE_INTEGER,
+        sort,
+      })
       .then((data) => {
-        setProducts(data);
-        setLoading(false);
+        if (!cancelled) setAllProducts(data);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
-  }, [q, platform, region, maxPrice, sort]);
+    return () => {
+      cancelled = true;
+    };
+  }, [q, region, sort]);
+
+  const inPrice = allProducts.filter((p) => {
+    const lowest = Math.min(...p.offers.map((o) => o.price));
+    return (
+      (!minPrice || lowest >= Number(minPrice)) &&
+      (!maxPrice || lowest <= Number(maxPrice))
+    );
+  });
+  const typeMatch = (p: Product) =>
+    !selectedTypes.length || selectedTypes.includes(p.type);
+  const platformMatch = (p: Product) =>
+    !selectedPlatforms.length || selectedPlatforms.includes(p.platform);
+
+  const products = inPrice.filter((p) => typeMatch(p) && platformMatch(p));
+
+  // Each group's counts ignore its own selection, so other options stay usable.
+  const types = countBy(
+    PRODUCT_TYPES,
+    inPrice.filter(platformMatch),
+    (p) => p.type,
+  );
+  const platformNames = Array.from(
+    new Set([...allProducts.map((p) => p.platform), ...selectedPlatforms]),
+  );
+  const platforms = countBy(
+    platformNames,
+    inPrice.filter(typeMatch),
+    (p) => p.platform,
+  ).sort((a, b) => b.count - a.count);
 
   const updateFilter = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);
@@ -32,92 +91,82 @@ export default function StorePage() {
     setSearchParams(next);
   };
 
+  const toggleFilter = (key: string, value: string) => {
+    const next = new URLSearchParams(searchParams);
+    const current = next.getAll(key);
+    const updated = current.includes(value)
+      ? current.filter((v) => v !== value)
+      : [...current, value];
+    next.delete(key);
+    updated.forEach((v) => next.append(key, v));
+    setSearchParams(next);
+  };
+
   return (
     <div className="flex flex-col md:flex-row gap-6">
-      {/* Sidebar Filters */}
-      <aside className="w-full md:w-64 shrink-0 bg-eneba-surface p-5 rounded-lg border border-white/10 space-y-6 h-fit">
-        <div>
-          <label className="block text-xs font-bold uppercase text-white/60 mb-2">
-            Platform
-          </label>
-          <select
-            value={platform}
-            onChange={(e) => updateFilter("platform", e.target.value)}
-            className="w-full bg-eneba-bg border border-white/20 rounded px-3 py-2 text-sm"
-          >
-            <option value="ALL">All Platforms</option>
-            <option value="Steam">Steam</option>
-            <option value="Epic Games">Epic Games</option>
-            <option value="PlayStation">PlayStation</option>
-            <option value="Xbox">Xbox</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold uppercase text-white/60 mb-2">
-            Region
-          </label>
-          <select
-            value={region}
-            onChange={(e) => updateFilter("region", e.target.value)}
-            className="w-full bg-eneba-bg border border-white/20 rounded px-3 py-2 text-sm"
-          >
-            <option value="ALL">All Regions</option>
-            <option value="GLOBAL">Global</option>
-            <option value="EUROPE">Europe</option>
-            <option value="NORTH AMERICA">North America</option>
-          </select>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-xs font-bold uppercase text-white/60 mb-2">
-            <span>Max Price</span>
-            <span className="text-eneba-accent">€{maxPrice}</span>
-          </div>
-          <input
-            type="range"
-            min={5}
-            max={100}
-            step={5}
-            value={maxPrice}
-            onChange={(e) => updateFilter("maxPrice", e.target.value)}
-            className="w-full accent-eneba-accent"
-          />
-        </div>
-      </aside>
+      <FilterSidebar
+        minPrice={minPrice}
+        maxPrice={maxPrice}
+        region={region}
+        types={types}
+        selectedTypes={selectedTypes}
+        platforms={platforms}
+        selectedPlatforms={selectedPlatforms}
+        onChange={updateFilter}
+        onToggle={toggleFilter}
+      />
 
       {/* Catalog Grid */}
       <div className="flex-1 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-eneba-surface px-4 py-3 rounded-lg border border-white/10">
-          <p className="text-sm text-white/80">
-            {q ? (
-              <>
-                Results for <span className="font-bold text-white">"{q}"</span>{" "}
-                ({products.length})
-              </>
-            ) : (
-              <>Showing {products.length} products</>
-            )}
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm bg-[#4618a8] px-3 py-4 text-white">
+          <p className="text-sm">
+            Paieškos rezultatai:{" "}
+            <span className="font-bold">{products.length}</span>
           </p>
 
-          <select
-            value={sort}
-            onChange={(e) => updateFilter("sort", e.target.value)}
-            className="bg-eneba-bg border border-white/20 rounded px-3 py-1.5 text-sm"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+          <label className="flex items-center gap-2 font-bold">
+            <svg
+              viewBox="0 0 20 20"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M5 3v14M2 14l3 3 3-3M10 4h9M10 8h7M10 12h5M10 16h3" />
+            </svg>
+            <select
+              aria-label="Sort products"
+              value={sort}
+              onChange={(e) => updateFilter("sort", e.target.value)}
+              className="cursor-pointer appearance-none bg-transparent text-sm font-bold [field-sizing:content] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffd814] [&>option]:bg-[#4618a8]"
+            >
+              <option value="featured">Populiariausi</option>
+              <option value="price_asc">
+                Kaina: nuo žemiausios iki aukščiausios
+              </option>
+              <option value="price_desc">
+                Kaina: nuo aukščiausios iki žemiausios
+              </option>
+            </select>
+            <svg
+              viewBox="0 0 12 8"
+              className="pointer-events-none h-2 w-3"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M1 1l5 5 5-5" />
+            </svg>
+          </label>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-white/60">
-            Searching catalog...
-          </div>
+          <div className="py-12 text-center text-white/60">Ieškoma...</div>
         ) : products.length === 0 ? (
           <div className="py-12 text-center bg-eneba-surface rounded-lg border border-white/10">
-            <p className="font-bold">No products matched your filters.</p>
+            <p className="font-bold">Tokio produkto nėra.</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

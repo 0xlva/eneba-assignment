@@ -18,6 +18,7 @@ import {
 import { marketplaceService } from "../api/services";
 import type { Product, SellerOffer } from "../types/marketplace";
 import { useCart } from "../context/CartContext";
+import { useFavourites } from "../hooks/useFavourites";
 
 // Optional fields used by the layout. Each block hides or falls back when
 // missing. Move these into types/marketplace once your API returns them.
@@ -65,7 +66,7 @@ function InfoBlock({
 function Cashback({ percent }: { percent?: number }) {
   if (!percent) return null;
   return (
-    <div className="text-xs font-bold text-lime-400">+ {percent}% cashback</div>
+    <div className="text-xs font-bold text-lime-400">+ {percent}% grįžta</div>
   );
 }
 
@@ -76,14 +77,13 @@ export default function ProductPage() {
   const [product, setProduct] = useState<ProductView | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
-  const [wishlisted, setWishlisted] = useState(false);
+  const { isFavourite, toggle } = useFavourites();
 
   useEffect(() => {
     if (!slug) return;
     let cancelled = false;
     setLoading(true);
     setShowAll(false);
-    setWishlisted(false);
     marketplaceService
       .getProductBySlug(slug)
       .then((data) => {
@@ -102,10 +102,11 @@ export default function ProductPage() {
 
   if (loading)
     return (
-      <div className="py-20 text-center text-white/70">Loading product...</div>
+      <div className="py-20 text-center text-white/70">Kraunama prekė...</div>
     );
-  if (!product)
-    return <div className="py-20 text-center">Product not found.</div>;
+  if (!product) return <div className="py-20 text-center">Prekė nerasta.</div>;
+
+  const wishlisted = isFavourite(String(product.id));
 
   const offers = [...(product.offers as OfferView[])].sort(
     (a, b) => a.price - b.price,
@@ -132,21 +133,6 @@ export default function ProductPage() {
 
   return (
     <div className="bg-[#4618ac] text-white rounded-xl p-4 md:p-6 space-y-6">
-      {/* Breadcrumbs */}
-      <nav className="flex flex-wrap items-center gap-2 text-sm text-white/60">
-        <Link to="/" aria-label="Home" className="hover:text-white">
-          <Home className="w-4 h-4" />
-        </Link>
-        {["Store", "Games", `${product.platform} games`].map((crumb) => (
-          <React.Fragment key={crumb}>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span>{crumb}</span>
-          </React.Fragment>
-        ))}
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="truncate max-w-48">{product.title}</span>
-      </nav>
-
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_350px] gap-8 items-start">
         {/* Left column */}
         <div className="space-y-6 min-w-0">
@@ -166,8 +152,12 @@ export default function ProductPage() {
                   <h1 className="text-2xl font-black">{product.title}</h1>
                 </div>
                 <button
-                  onClick={() => setWishlisted((v) => !v)}
-                  aria-label="Add to wishlist"
+                  onClick={() => toggle(String(product.id))}
+                  aria-label={
+                    wishlisted
+                      ? "Pašalinti iš mėgstamiausių"
+                      : "Pridėti prie mėgstamiausių"
+                  }
                   aria-pressed={wishlisted}
                   className="flex flex-col items-center gap-1 px-3 py-2 border border-white/15 rounded-b-md text-xs cursor-pointer hover:bg-white/10"
                 >
@@ -182,7 +172,7 @@ export default function ProductPage() {
               {!!product.viewersCount && (
                 <p className="text-xs flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-teal-300" />
-                  {product.viewersCount} people are interested in this product
+                  Šia preke domisi: {product.viewersCount}
                 </p>
               )}
 
@@ -198,34 +188,35 @@ export default function ProductPage() {
                   title={product.region}
                 >
                   {product.regionRestricted
-                    ? "This key cannot be activated in your country."
-                    : "Check region restrictions before buying."}
+                    ? "Šio rakto negalima aktyvuoti jūsų šalyje."
+                    : "Prieš pirkdami patikrinkite regiono apribojimus."}
                 </InfoBlock>
                 <InfoBlock
                   icon={<Monitor className="w-8 h-8" />}
                   title={product.platform}
                 >
-                  Activate and redeem on {product.platform}
+                  Aktyvuokite platformoje: {product.platform}
                 </InfoBlock>
                 <InfoBlock
                   icon={<Key className="w-8 h-8" />}
-                  title="Activation key"
+                  title="Aktyvavimo raktas"
                 >
-                  This is a digital edition of the product (CD-KEY)
+                  Tai skaitmeninė produkto versija (CD-KEY)
                   <span className="block font-bold text-teal-300">
-                    Instant delivery
+                    Momentinis pristatymas
                   </span>
                 </InfoBlock>
                 <InfoBlock
                   icon={<Banknote className="w-8 h-8" />}
-                  title="Refunds"
+                  title="Grąžinimai"
                 >
-                  Unviewed keys can be refunded under the seller's refund terms.
+                  Už neperžiūrėtus raktus pinigai grąžinami pagal pardavėjo
+                  sąlygas.
                 </InfoBlock>
               </div>
 
               <p className="text-xs text-white/60 border-t border-white/10 pt-3">
-                Works on: <span className="text-white">{product.platform}</span>
+                Tinka: <span className="text-white">{product.platform}</span>
               </p>
             </div>
           </div>
@@ -238,7 +229,7 @@ export default function ProductPage() {
                   href={product.trailerUrl}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Watch trailer"
+                  aria-label="Žiūrėti anonsą"
                   className="relative shrink-0 w-44 h-24"
                 >
                   <img
@@ -255,7 +246,7 @@ export default function ProductPage() {
                 <img
                   key={src}
                   src={src}
-                  alt={`${product.title} screenshot ${i + 1}`}
+                  alt={`${product.title} ekrano nuotrauka ${i + 1}`}
                   className="shrink-0 w-44 h-24 object-cover"
                 />
               ))}
@@ -265,7 +256,8 @@ export default function ProductPage() {
           {/* Offers */}
           <section id="offers" className="space-y-2">
             <h2 className="text-lg font-extrabold flex items-center gap-2">
-              Recommended offers <Info className="w-4 h-4 text-white/60" />
+              Rekomenduojami pasiūlymai{" "}
+              <Info className="w-4 h-4 text-white/60" />
             </h2>
             {visible.map((offer) => (
               <div
@@ -283,8 +275,8 @@ export default function ProductPage() {
                     </div>
                     <div className="text-xs text-white/70 flex items-center gap-1">
                       <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
-                      <b>{offer.sellerRating}%</b> positive ·{" "}
-                      {offer.salesCount.toLocaleString()} sales
+                      <b>{offer.sellerRating}%</b> teigiamų ·{" "}
+                      {offer.salesCount.toLocaleString()} pardavimų
                     </div>
                   </div>
                 </div>
@@ -299,7 +291,7 @@ export default function ProductPage() {
                     onClick={() => handleBuy(offer)}
                     className="border border-white/70 hover:bg-white hover:text-[#311075] font-bold text-sm px-3 py-2 rounded-sm cursor-pointer transition"
                   >
-                    Buy
+                    Pirkti
                   </button>
                 </div>
               </div>
@@ -310,21 +302,22 @@ export default function ProductPage() {
                 className="w-full py-2 text-sm font-bold text-yellow-300 cursor-pointer"
               >
                 {showAll
-                  ? "Show less"
-                  : `Show all ${recommended.length} offers`}
+                  ? "Rodyti mažiau"
+                  : `Rodyti visus pasiūlymus ${recommended.length}`}
               </button>
             )}
           </section>
 
           {/* About */}
           <section className="space-y-3 border-t border-white/10 pt-4">
-            <h2 className="text-lg font-extrabold">About the game</h2>
+            <h2 className="text-lg font-extrabold">Apie žaidimą</h2>
             <p className="text-sm text-white/75 leading-relaxed">
               {product.description}
             </p>
             <p className="text-xs text-white/60">
-              Publisher: <b className="text-white">{product.publisher}</b> ·
-              Release date: <b className="text-white">{product.releaseDate}</b>
+              Leidėjas: <b className="text-white">{product.publisher}</b> ·
+              Išleidimo data:{" "}
+              <b className="text-white">{product.releaseDate}</b>
             </p>
           </section>
         </div>
@@ -335,14 +328,14 @@ export default function ProductPage() {
             <div className="bg-[#5724cc]">
               <div className="p-5 space-y-3">
                 <span className="text-xs font-bold uppercase text-yellow-300">
-                  Offers
+                  Pasiūlymai
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-3xl font-black">
                     {formatPrice(featured.price)}
                   </span>
                   <span className="text-xs text-white/70 flex items-center gap-1">
-                    Price is not final <Info className="w-3.5 h-3.5" />
+                    Kaina nėra galutinė <Info className="w-3.5 h-3.5" />
                   </span>
                 </div>
                 <Cashback percent={featured.cashbackPercent} />
@@ -357,11 +350,11 @@ export default function ProductPage() {
                     onClick={() => handleBuy(featured)}
                     className="flex-1 bg-yellow-400 hover:bg-yellow-300 text-black font-bold py-2 cursor-pointer"
                   >
-                    Buy
+                    Pirkti
                   </button>
                   <button
                     onClick={() => addItem(product, featured)}
-                    aria-label="Add to cart"
+                    aria-label="Į krepšelį"
                     className="border border-white/70 px-4 cursor-pointer hover:bg-white/10"
                   >
                     <ShoppingCart className="w-5 h-5" />
@@ -373,8 +366,8 @@ export default function ProductPage() {
                   onClick={showAllOffers}
                   className="w-full border-t border-white/10 py-3 text-sm text-yellow-300 cursor-pointer"
                 >
-                  + {others.length} more{" "}
-                  {others.length === 1 ? "offer" : "offers"} from{" "}
+                  dar + {others.length}{" "}
+                  {others.length === 1 ? "pasiūlymas" : "pasiūlymų"} nuo{" "}
                   {formatPrice(Math.min(...others.map((o) => o.price)))}
                 </button>
               )}
@@ -382,20 +375,20 @@ export default function ProductPage() {
           )}
 
           <div className="bg-[#5724cc] p-5 space-y-3">
-            <h3 className="text-sm font-bold">Secure checkout</h3>
+            <h3 className="text-sm font-bold">Saugus atsiskaitymas</h3>
             <p className="text-xs text-white/60">Mokėjimo būdai</p>
             <div className="flex flex-wrap gap-1.5">
               {PAYMENT_METHODS.map((method) => (
                 <span
                   key={method}
-                  className="bg-white text-black text-[10px] font-bold px-2 py-1.5 rounded-[2px]"
+                  className="bg-white text-black text-[10px] font-bold px-2 py-1.5 rounded-sm"
                 >
                   {method}
                 </span>
               ))}
             </div>
             <p className="text-xs text-white/60 border-t border-white/10 pt-3 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" /> Encrypted data protection
+              <ShieldCheck className="w-4 h-4" /> Duomenų šifravimas ir apsauga
             </p>
           </div>
         </aside>
